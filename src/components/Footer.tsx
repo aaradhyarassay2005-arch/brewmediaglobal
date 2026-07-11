@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import MaskReveal from "./MaskReveal";
 
-const INSTAGRAM = "https://www.instagram.com/atharvjoshii?igsh=dndsemxvazVhZXhp";
+const INSTAGRAM =
+  "https://www.instagram.com/brew.media.in?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D";
 
 const SOCIALS = [
   { label: "Instagram", href: INSTAGRAM },
@@ -27,7 +28,7 @@ export default function Footer() {
       <div className="flex flex-1 flex-col justify-center">
         <p className="eyebrow mb-8 text-highlight">Let&apos;s grow together →</p>
 
-        <a href="mailto:hello@brewmediaglobal.com" className="block">
+        <a href="mailto:info@brewmediaglobal.com" className="block">
           <h2 className="font-display text-fluid-2xl font-black uppercase leading-[0.9] tracking-tightest text-fg transition-colors duration-400 hover:text-highlight">
             <MaskReveal text="Let's build something great." block repeat />
           </h2>
@@ -40,14 +41,14 @@ export default function Footer() {
         </p>
 
         <motion.a
-          href="mailto:hello@brewmediaglobal.com"
+          href="mailto:info@brewmediaglobal.com"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
           className="btn-gold mt-8 w-fit"
         >
-          hello@brewmediaglobal.com
+          info@brewmediaglobal.com
           <span className="h-1.5 w-1.5 rounded-full bg-on-accent" />
         </motion.a>
 
@@ -56,10 +57,10 @@ export default function Footer() {
           <div>
             <p className="eyebrow text-muted">Phone / WhatsApp</p>
             <a
-              href="tel:+916264884239"
+              href="tel:+918319669718"
               className="mt-2 block text-fluid-base text-fg transition-colors duration-400 hover:text-highlight"
             >
-              +91 6264884239
+              +91 8319669718
             </a>
           </div>
           <div>
@@ -69,15 +70,14 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <p className="eyebrow text-muted">Contact</p>
-            <p className="mt-2 text-fluid-base text-fg">Atharv Joshi</p>
+            <p className="eyebrow text-muted">Instagram</p>
             <a
               href={INSTAGRAM}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-fluid-base text-fg/80 transition-colors duration-400 hover:text-highlight"
+              className="mt-2 block text-fluid-base text-fg/80 transition-colors duration-400 hover:text-highlight"
             >
-              @atharvjoshii
+              @brew.media.in
             </a>
           </div>
         </div>
@@ -111,7 +111,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="eyebrow text-muted">© 2026 Brew Media · Atharv Joshi</p>
+        <p className="eyebrow text-muted">© 2026 Brew Media</p>
       </div>
     </footer>
   );

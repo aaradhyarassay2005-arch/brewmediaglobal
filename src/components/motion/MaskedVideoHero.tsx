@@ -176,6 +176,7 @@ export default function MaskedVideoHero({ word = "BREW" }: MaskedVideoHeroProps)
               fontFamily="var(--font-display), Archivo, sans-serif"
               letterSpacing="-10"
               fill="black"
+              className="text-[92px] sm:text-[150px] md:text-[240px]"
             >
               {word}
             </text>

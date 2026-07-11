@@ -147,10 +147,10 @@ export default function Navbar() {
                 <span className="h-1.5 w-1.5 rounded-full bg-on-accent" />
               </a>
               <a
-                href="mailto:hello@brewmediaglobal.com"
+                href="mailto:info@brewmediaglobal.com"
                 className="eyebrow text-muted"
               >
-                hello@brewmediaglobal.com
+                info@brewmediaglobal.com
               </a>
             </div>
           </motion.div>
