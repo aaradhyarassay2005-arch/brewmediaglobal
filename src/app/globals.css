@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="mocha"] {
+  --bg: 23 17 13; /* #17110D dark mocha */
+  --fg: 242 233 222; /* #F2E9DE cream */
+  --muted: 154 139 123; /* #9A8B7B taupe */
+  --surface: 33 24 18; /* #211812 */
+  --surface-2: 42 32 25; /* #2A2019 */
+  --accent: 200 155 90; /* #C89B5A gold */
+  --highlight: 200 155 90; /* gold (text accent) */
+  --on-accent: 23 17 13; /* text on gold */
+  --line: 242 233 222; /* hairline channels */
+}
+
+[data-theme="midnight"] {
+  --bg: 11 18 34; /* #0B1222 deep navy */
+  --fg: 233 239 248; /* #E9EFF8 ice */
+  --muted: 135 147 168; /* #8793A8 slate */
+  --surface: 19 29 50; /* #131D32 */
+  --surface-2: 28 42 71; /* #1C2A47 */
+  --accent: 62 110 230; /* #3E6EE6 blue (fills) */
+  --highlight: 126 162 255; /* #7EA2FF lighter blue (text accent) */
+  --on-accent: 233 239 248; /* ice text on blue */
+  --line: 233 239 248; /* hairline channels */
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    @apply font-sans antialiased;
+    font-feature-settings: "ss01", "kern";
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent));
+    color: rgb(var(--bg));
+  }
+
+  h1,
+  h2 {
+    @apply font-display tracking-tighter;
+  }
+}
+
+@layer components {
+  .brew-hero {
+    @apply font-display font-black uppercase text-fg text-hero
+           leading-none tracking-tightest;
+  }
+
+  .eyebrow {
+    @apply text-fluid-sm uppercase tracking-[0.22em] text-muted;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+
+  .marquee-track {
+    @apply flex w-max flex-nowrap items-center;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-fluid-sm
+           uppercase tracking-[0.12em] text-on-accent transition-transform duration-400
+           ease-brew hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3
+           text-fluid-sm uppercase tracking-[0.12em] text-fg transition-colors duration-400
+           ease-brew hover:border-highlight hover:text-highlight;
+  }
+}
