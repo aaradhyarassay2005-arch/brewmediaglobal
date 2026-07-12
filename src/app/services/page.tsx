@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import MaskReveal from "@/components/MaskReveal";
 import ThemeToggle from "@/components/ThemeToggle";
 import Approach from "@/components/Approach";
+import ResultStats from "@/components/ResultStats";
 import ServicesDetail from "@/components/ServicesDetail";
 import Footer from "@/components/Footer";
 
@@ -48,8 +49,9 @@ export default function ServicesPage() {
         </p>
       </section>
 
-      {/* Existing services overview + new detailed scope */}
+      {/* Existing services overview + results + new detailed scope */}
       <Approach />
+      <ResultStats />
       <ServicesDetail />
 
       <Footer />
