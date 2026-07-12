@@ -41,7 +41,7 @@ export default function Engagements() {
           </h2>
         </div>
         <p className="eyebrow max-w-xs text-muted md:text-right">
-          Ongoing retainers or a dedicated extended team — pricing shaped to your
+          Ongoing retainers or a dedicated extended team, pricing shaped to your
           volume on a discovery call.
         </p>
       </div>

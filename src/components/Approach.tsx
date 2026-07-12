@@ -72,7 +72,7 @@ export default function Approach() {
           </h2>
         </div>
         <p className="eyebrow max-w-xs text-muted md:text-right">
-          One partner for creative and marketing production — so your agency can
+          One partner for creative and marketing production, so your agency can
           take on more without hiring.
         </p>
       </div>
@@ -120,6 +120,18 @@ export default function Approach() {
           </article>
         ))}
       </ScrollReveal>
+
+      <div className="mt-12">
+        <a
+          href="/services"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost"
+        >
+          See full scope of services
+          <span aria-hidden>↗</span>
+        </a>
+      </div>
     </section>
   );
 }

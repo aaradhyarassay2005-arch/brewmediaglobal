@@ -24,7 +24,7 @@ const mono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Brew Media — White-label marketing execution for agencies",
+  title: "Brew Media, White-label marketing execution for agencies",
   description:
     "Brew Media is a white-label marketing outsourcing partner. We deliver creative and marketing execution under your brand, so agencies scale without hiring.",
 };

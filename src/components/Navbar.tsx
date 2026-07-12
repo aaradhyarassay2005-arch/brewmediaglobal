@@ -6,9 +6,9 @@ import ThemeToggle from "./ThemeToggle";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const LINKS = [
+const LINKS: { label: string; href: string; external?: boolean }[] = [
   { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
+  { label: "Services", href: "/services", external: true },
   { label: "Why Us", href: "#why" },
 ];
 
@@ -60,6 +60,8 @@ export default function Navbar() {
               <a
                 key={l.label}
                 href={l.href}
+                target={l.external ? "_blank" : undefined}
+                rel={l.external ? "noopener noreferrer" : undefined}
                 className="eyebrow text-fg/70 transition-colors duration-400 ease-brew hover:text-highlight"
               >
                 {l.label}
@@ -125,6 +127,8 @@ export default function Navbar() {
                 <motion.a
                   key={l.label}
                   href={l.href}
+                  target={l.external ? "_blank" : undefined}
+                  rel={l.external ? "noopener noreferrer" : undefined}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}

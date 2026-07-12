@@ -42,7 +42,7 @@ export default function Hero() {
         className="mt-8 max-w-editorial text-fluid-lg text-muted"
       >
         Brew Media delivers high-quality creative and marketing execution under
-        your brand — while you stay the face of your clients. Scale your agency
+        your brand, while you stay the face of your clients. Scale your agency
         without the overhead of hiring and managing an in-house team.
       </motion.p>
 

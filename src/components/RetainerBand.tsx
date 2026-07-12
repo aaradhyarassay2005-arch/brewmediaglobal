@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
- * White-label engagement CTA — a full accent band for a strong, high-contrast
+ * White-label engagement CTA, a full accent band for a strong, high-contrast
  * moment in either theme.
  */
 export default function RetainerBand() {
@@ -26,7 +26,7 @@ export default function RetainerBand() {
             Ongoing support, or a dedicated extended team.
           </motion.h2>
           <p className="mt-6 max-w-editorial text-fluid-base text-on-accent/80">
-            Scale execution capacity up or down with your client load — no
+            Scale execution capacity up or down with your client load, no
             recruitment, onboarding, or long-term commitments. Predictable
             delivery, entirely under your brand.
           </p>

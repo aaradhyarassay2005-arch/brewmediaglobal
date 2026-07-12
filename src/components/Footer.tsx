@@ -13,9 +13,9 @@ const SOCIALS = [
   { label: "Behance", href: "#" },
 ];
 
-const NAV = [
+const NAV: { label: string; href: string; external?: boolean }[] = [
   { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
+  { label: "Services", href: "/services", external: true },
   { label: "Why Us", href: "#why" },
 ];
 
@@ -36,7 +36,7 @@ export default function Footer() {
 
         <p className="mt-8 max-w-editorial text-fluid-base text-muted">
           Looking for a reliable white-label partner? Tell us about your agency
-          and what you&apos;d like to outsource — we&apos;ll get back to you
+          and what you&apos;d like to outsource, we&apos;ll get back to you
           within one business day.
         </p>
 
@@ -90,6 +90,8 @@ export default function Footer() {
             <a
               key={l.label}
               href={l.href}
+              target={l.external ? "_blank" : undefined}
+              rel={l.external ? "noopener noreferrer" : undefined}
               className="eyebrow text-fg/80 transition-colors duration-400 hover:text-highlight"
             >
               {l.label}

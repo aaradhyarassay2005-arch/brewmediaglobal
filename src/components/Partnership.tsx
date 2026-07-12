@@ -12,7 +12,7 @@ const PRINCIPLES = [
   {
     k: "02",
     title: "Reliability",
-    body: "We meet deadlines consistently and keep projects moving — without unnecessary delays.",
+    body: "We meet deadlines consistently and keep projects moving, without unnecessary delays.",
   },
   {
     k: "03",
@@ -22,7 +22,7 @@ const PRINCIPLES = [
   {
     k: "04",
     title: "Confidentiality",
-    body: "We work entirely behind the scenes. Your clients stay yours — handled with full discretion. NDA available.",
+    body: "We work entirely behind the scenes. Your clients stay yours, handled with full discretion. NDA available.",
   },
 ];
 
@@ -40,7 +40,7 @@ export default function Partnership() {
 
       <p className="mt-8 max-w-editorial text-fluid-base text-muted">
         Brew Media is a white-label marketing outsourcing agency. We work quietly
-        in the background — helping agencies increase capacity, maintain quality,
+        in the background, helping agencies increase capacity, maintain quality,
         and scale without the challenges of hiring and managing a larger in-house
         team. You remain the face of your clients; we handle the execution.
       </p>

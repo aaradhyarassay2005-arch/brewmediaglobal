@@ -18,7 +18,7 @@ const REASONS = [
   },
   {
     title: "Flexible engagements",
-    body: "Ongoing monthly support or an extended team — scale up or down freely.",
+    body: "Ongoing monthly support or an extended team, scale up or down freely.",
   },
   {
     title: "NDA & confidentiality",
@@ -45,7 +45,7 @@ export default function Authority() {
       <p className="mt-8 max-w-editorial text-fluid-base text-muted">
         Growing an agency means balancing rising workloads with limited
         resources. Partnering with Brew Media gives you a multidisciplinary team
-        on demand — so you can expand capacity, improve turnaround, and focus on
+        on demand, so you can expand capacity, improve turnaround, and focus on
         strategic growth.
       </p>
 
@@ -81,7 +81,7 @@ export default function Authority() {
           <p className="eyebrow text-highlight">Our vision</p>
           <p className="mt-5 max-w-md text-fluid-lg text-fg">
             To become the world&apos;s most trusted white-label marketing
-            outsourcing partner — enabling agencies of every size to grow without
+            outsourcing partner, enabling agencies of every size to grow without
             limits.
           </p>
         </div>
