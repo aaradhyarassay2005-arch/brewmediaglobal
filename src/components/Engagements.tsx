@@ -29,6 +29,25 @@ const TIERS: Tier[] = [
   },
 ];
 
+const SERVICES = [
+  {
+    title: "Managing & scheduling",
+    body: "A full month of planned, scheduled posts, reels, and stories.",
+  },
+  {
+    title: "Community engagement",
+    body: "Active replies, comments, and DMs to grow reach and visibility.",
+  },
+  {
+    title: "Performance marketing",
+    body: "Data-led campaigns tuned to your goals and your audience.",
+  },
+  {
+    title: "Ad support",
+    body: "Optional paid ad setup and monitoring, with ad budget funded by you.",
+  },
+];
+
 export default function Engagements() {
   return (
     <section className="px-6 py-24 md:px-10 md:py-32">
@@ -94,6 +113,30 @@ export default function Engagements() {
           </article>
         ))}
       </ScrollReveal>
+
+      {/* Services included in every engagement */}
+      <div className="mt-16 md:mt-24">
+        <p className="eyebrow text-muted">Every engagement includes</p>
+        <ScrollReveal
+          className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+          stagger={0.08}
+        >
+          {SERVICES.map((s) => (
+            <div
+              key={s.title}
+              className="rounded-2xl border border-line bg-surface p-6 transition-colors duration-400 ease-brew hover:border-accent md:p-8"
+            >
+              <div className="flex items-center gap-3">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
+                <h3 className="font-display text-fluid-lg font-black uppercase leading-tight tracking-tight text-fg">
+                  {s.title}
+                </h3>
+              </div>
+              <p className="mt-4 text-fluid-base text-muted">{s.body}</p>
+            </div>
+          ))}
+        </ScrollReveal>
+      </div>
     </section>
   );
 }
