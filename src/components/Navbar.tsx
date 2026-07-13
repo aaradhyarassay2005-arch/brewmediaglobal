@@ -9,6 +9,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const LINKS: { label: string; href: string; external?: boolean }[] = [
   { label: "About", href: "#about" },
   { label: "Services", href: "/services", external: true },
+  { label: "Portfolio", href: "/portfolio", external: true },
   { label: "Why Us", href: "#why" },
 ];
 

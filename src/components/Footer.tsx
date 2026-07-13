@@ -16,6 +16,7 @@ const SOCIALS = [
 const NAV: { label: string; href: string; external?: boolean }[] = [
   { label: "About", href: "#about" },
   { label: "Services", href: "/services", external: true },
+  { label: "Portfolio", href: "/portfolio", external: true },
   { label: "Why Us", href: "#why" },
 ];
 
