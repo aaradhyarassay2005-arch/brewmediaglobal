@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -111,56 +111,48 @@ export default function Navbar() {
         </nav>
       </motion.header>
 
-      {/* Mobile menu overlay */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="mobile-menu"
-            data-lenis-prevent
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-0 z-40 flex flex-col bg-bg px-6 pb-10 pt-24 md:hidden"
-          >
-            <nav className="flex flex-col gap-1 border-t border-line pt-8">
-              {LINKS.map((l, i) => (
-                <motion.a
-                  key={l.label}
-                  href={l.href}
-                  target={l.external ? "_blank" : undefined}
-                  rel={l.external ? "noopener noreferrer" : undefined}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, ease: EASE, delay: 0.08 + i * 0.06 }}
-                  className="flex items-baseline gap-3 py-2 font-display text-fluid-xl font-black uppercase leading-none tracking-tighter text-fg"
-                >
-                  <span className="eyebrow text-highlight">0{i + 1}</span>
-                  {l.label}
-                </motion.a>
-              ))}
-            </nav>
+      {/* Mobile menu overlay — always mounted, toggled with CSS (no
+          AnimatePresence mount/unmount, which crashed on some mobile browsers) */}
+      <div
+        data-lenis-prevent
+        aria-hidden={!open}
+        className={`fixed inset-0 z-40 flex flex-col bg-bg px-6 pb-10 pt-24 transition-opacity duration-300 ease-brew md:hidden ${
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <nav className="flex flex-col gap-1 border-t border-line pt-8">
+          {LINKS.map((l, i) => (
+            <a
+              key={l.label}
+              href={l.href}
+              target={l.external ? "_blank" : undefined}
+              rel={l.external ? "noopener noreferrer" : undefined}
+              onClick={() => setOpen(false)}
+              className="flex items-baseline gap-3 py-2 font-display text-fluid-xl font-black uppercase leading-none tracking-tighter text-fg transition-colors duration-300 hover:text-highlight"
+            >
+              <span className="eyebrow text-highlight">0{i + 1}</span>
+              {l.label}
+            </a>
+          ))}
+        </nav>
 
-            <div className="mt-auto flex flex-col gap-5">
-              <a
-                href="#connect"
-                onClick={() => setOpen(false)}
-                className="btn-gold w-full justify-center"
-              >
-                Book a discovery call
-                <span className="h-1.5 w-1.5 rounded-full bg-on-accent" />
-              </a>
-              <a
-                href="mailto:info@brewmediaglobal.com"
-                className="eyebrow text-muted"
-              >
-                info@brewmediaglobal.com
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <div className="mt-auto flex flex-col gap-5">
+          <a
+            href="#connect"
+            onClick={() => setOpen(false)}
+            className="btn-gold w-full justify-center"
+          >
+            Book a discovery call
+            <span className="h-1.5 w-1.5 rounded-full bg-on-accent" />
+          </a>
+          <a
+            href="mailto:info@brewmediaglobal.com"
+            className="eyebrow text-muted"
+          >
+            info@brewmediaglobal.com
+          </a>
+        </div>
+      </div>
     </>
   );
 }
