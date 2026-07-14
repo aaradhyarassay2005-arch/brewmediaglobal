@@ -15,11 +15,11 @@ const THEMES: { id: Theme; label: string; swatch: string }[] = [
  * choice to localStorage.
  */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("mocha");
+  const [theme, setTheme] = useState<Theme>("midnight");
 
   useEffect(() => {
     const raw = localStorage.getItem("brew-theme");
-    const stored: Theme = raw === "midnight" ? "midnight" : "mocha";
+    const stored: Theme = raw === "mocha" ? "mocha" : "midnight";
     setTheme(stored);
     document.documentElement.setAttribute("data-theme", stored);
   }, []);

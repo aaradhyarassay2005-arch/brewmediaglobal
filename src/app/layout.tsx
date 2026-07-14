@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 // Set the saved theme before paint to avoid a flash of the wrong palette.
-const themeScript = `try{var t=localStorage.getItem('brew-theme');document.documentElement.setAttribute('data-theme',t==='midnight'?'midnight':'mocha');}catch(e){document.documentElement.setAttribute('data-theme','mocha');}`;
+const themeScript = `try{var t=localStorage.getItem('brew-theme');document.documentElement.setAttribute('data-theme',t==='mocha'?'mocha':'midnight');}catch(e){document.documentElement.setAttribute('data-theme','midnight');}`;
 
 export default function RootLayout({
   children,

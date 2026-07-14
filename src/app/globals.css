@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root,
 [data-theme="mocha"] {
   --bg: 23 17 13; /* #17110D dark mocha */
   --fg: 242 233 222; /* #F2E9DE cream */
@@ -15,6 +14,7 @@
   --line: 242 233 222; /* hairline channels */
 }
 
+:root,
 [data-theme="midnight"] {
   --bg: 11 18 34; /* #0B1222 deep navy */
   --fg: 233 239 248; /* #E9EFF8 ice */
