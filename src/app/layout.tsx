@@ -58,6 +58,35 @@ export const metadata: Metadata = {
 // Set the saved theme before paint to avoid a flash of the wrong palette.
 const themeScript = `try{var t=localStorage.getItem('brew-theme');document.documentElement.setAttribute('data-theme',t==='mocha'?'mocha':'midnight');}catch(e){document.documentElement.setAttribute('data-theme','midnight');}`;
 
+// Structured data so search engines have explicit info about the business.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://brewmediaglobal.com/#organization",
+      name: "Brew Media",
+      url: "https://brewmediaglobal.com",
+      email: "info@brewmediaglobal.com",
+      telephone: "+91-8319669718",
+      logo: "https://brewmediaglobal.com/icon.svg",
+      image: "https://brewmediaglobal.com/icon.svg",
+      description:
+        "Brew Media is a white-label marketing outsourcing partner. We deliver creative and marketing execution under your brand, so agencies scale without hiring.",
+      sameAs: ["https://www.instagram.com/brew.media.in"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://brewmediaglobal.com/#website",
+      url: "https://brewmediaglobal.com",
+      name: "Brew Media",
+      description:
+        "White-label marketing execution for agencies, across content, social, branding, and performance.",
+      publisher: { "@id": "https://brewmediaglobal.com/#organization" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -71,6 +100,10 @@ export default function RootLayout({
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
